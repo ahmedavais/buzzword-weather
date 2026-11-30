@@ -1,2 +1,2 @@
-# High-risk paths beyond karkhana's defaults: checks and config whose mistakes reach production quietly
+# High-risk paths beyond karkhana's defaults: checks, secrets and config whose mistakes reach production quietly
 sensors/**

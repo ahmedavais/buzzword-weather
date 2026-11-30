@@ -17,8 +17,8 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
   the limits are Ruff's defaults, such as 5 parameters, because this repo's Ruff config sets none. It needs `uv sync`,
   so deptry is in `.venv`.
 - Adversarial review: `.github/workflows/adversarial-review.yml` has Claude Code review every pull request with the
-  shared workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). Comments only. The reviewer takes
-  this repo's checks and conventions from this file, so keep them current here.
+  shared workflow and brief from [karkhana](https://github.com/ahmedavais/karkhana). It comments, and an open finding
+  blocks the merge. The reviewer takes this repo's checks and conventions from this file, so keep them current here.
 - Review by risk: the `risk-tier` job in `.github/workflows/ci.yml` labels each pull request `risk: low`, `medium` or
   `high` from its changed files, with this project's own high-risk paths in `.github/risk-paths`; high gets an Opus
   review and a security pass. `.github/workflows/body-check.yml` fails a pull request whose body lacks Testing, Risk
@@ -27,11 +27,13 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
   [karkhana](https://github.com/ahmedavais/karkhana)
 - Dependency updates: `renovate.json` follows the shared Renovate policy in
   [karkhana](https://github.com/ahmedavais/karkhana), for `pyproject.toml` and `uv.lock`, `.python-version` and the
-  Actions. Patch and minor updates arrive as one pull request on Mondays and merge themselves once every check passes,
-  which deploys them. The lock file refresh and any major arrive the same day and stay open, assigned to Ahmed. When
-  CI fails on one, the `failed-update-alarm` job in `.github/workflows/ci.yml` assigns it to Ahmed; its `needs` lists
-  every other pull request job, so add a new job there too. Once a day, `.github/workflows/watch-stalled-updates.yml`, shared from karkhana, assigns Ahmed any Renovate pull request still open and unassigned three days after it opened, with a comment naming the checks holding it. The adversarial review skips a Renovate pull request only
-  when it changes nothing but dependency manifests and lock files.
+  Actions. Patch and minor updates arrive as one pull request on Mondays and merge themselves once every check passes
+  and no review finding is open, which deploys them. The lock file refresh and any major arrive the same day and stay
+  open, assigned to Ahmed. When CI fails on one, the `failed-update-alarm` job in `.github/workflows/ci.yml` assigns it
+  to Ahmed; its `needs` lists every other pull request job, so add a new job there too. Once a day,
+  `.github/workflows/watch-stalled-updates.yml`, shared from karkhana, assigns Ahmed any Renovate pull request still
+  open and unassigned three days after it opened, with a comment naming the checks holding it. The adversarial review
+  skips a Renovate pull request only when it changes nothing but dependency manifests and lock files.
 - The refresh Action runs the tests before it proposes a new almanac. The weekly words Action runs the integration
   tests and then the tests before it proposes `weekly_words.json`, and before each candidate pull request it opens.
   Both open their pull requests as the buzzword-weather data bot, so CI runs on them; the data ones merge themselves
