@@ -21,8 +21,15 @@ jobs:
       - run: uv run ruff check .
       - run: uv run pytest
 
+  risk-tier:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ahmedavais/karkhana/.github/workflows/risk-tier.yml@main
+
   failed-update-alarm:
-    needs: [duplication, test]
+    needs: [duplication, test, risk-tier]
     if: failure()
     permissions:
       pull-requests: write
