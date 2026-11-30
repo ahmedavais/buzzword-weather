@@ -37,7 +37,8 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
 - The refresh Action runs the tests before it proposes a new almanac. The weekly words Action runs the integration
   tests and then the tests before it proposes `weekly_words.json`, and before each candidate pull request it opens.
   Both open their pull requests as the buzzword-weather data bot, so CI runs on them; the data ones merge themselves
-  once CI passes. main takes changes only through a pull request with `test` and `duplication / new-clones` passing.
+  once CI passes. main takes changes only through a pull request with `test`, `duplication / new-clones` and the body check passing
+  and every review thread resolved.
   Keep-awake visits the app every 4 hours and makes up to 10 tries to wake it.
 
 ## Conventions
