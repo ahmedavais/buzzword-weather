@@ -53,7 +53,8 @@ holding more stories than one answer returns is halved until none are lost. To r
 uv run python record_weekly_words.py
 ```
 
-A GitHub Action (`.github/workflows/record-weekly-words.yml`) does this every day: it checks the real Hacker News
+A GitHub Action (`.github/workflows/record-weekly-words.yml`) does this every day at 00:53 UTC, just after a week
+ends, though GitHub often starts scheduled runs hours late: it checks the real Hacker News
 search with the integration tests, records, runs the tests and, when the file changed, opens a pull request that merges
 itself once CI passes, which redeploys the app. A week is new only on Mondays, so the other days propose a change only when a candidate pull request was opened or closed
 since the last run, and usually propose nothing. They are there because GitHub sometimes drops a scheduled run, and the
