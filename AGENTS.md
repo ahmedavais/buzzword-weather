@@ -32,7 +32,8 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
   a high-risk path (see Review by risk), remove the label if it's there and add it again, and wait for that review
   before merging. Never merge one before a review has finished and posted its `Adversarial review:` summary (the data
   bot's never get one). If you push while the review is running or after it failed, the new commit shows the review as
-  skipped and its checks look green: wait for the running review, or ask again after a failed one.
+  skipped and its checks look green. A running review covers only the commit it started on, so wait for it only after a
+  trivial push, and otherwise ask again. After a failed one, always ask again.
 - Fast checks: `./check-fast` runs Ruff and the unit tests in seconds. Ahmed's global Claude Code Stop hook runs it when
   Claude stops on a branch that differs from main, and blocks the stop once with the failing output. Run it before
   saying a change is done
