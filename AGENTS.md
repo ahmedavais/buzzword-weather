@@ -57,11 +57,12 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
 
 ## Brand
 
-Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
-~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
-described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+Follow the design rules in `~/brand/DESIGN.md`, and write in the voice described in
+`~/Documents/Development/dynamicalchange/docs/brand.md`. `~/brand` is a link on Ahmed's Mac to a private repo, so the
+deployed app can't read it: copy a value from `~/brand/tokens/` into the code when you need one.
 
-The chart keeps its own line colors in `buzzword_weather/chart.py`: they tell the buzzwords apart, for colorblind readers too.
+The chart keeps its own colors in `buzzword_weather/chart.py`. The line colors tell the buzzwords apart, for colorblind
+readers too, and the gray guide sits quietly behind them.
 
 ## Conventions
 
