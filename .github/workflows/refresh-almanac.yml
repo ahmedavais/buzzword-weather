@@ -15,5 +15,5 @@ jobs:
       record: uv run python record_almanac.py
       file: almanac.json
       branch: data/almanac
-      title: "chore: Refresh the almanac"
+      title: "content: Refresh the almanac"
     secrets: inherit
