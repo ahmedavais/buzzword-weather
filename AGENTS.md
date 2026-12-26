@@ -55,6 +55,14 @@ A Streamlit toy from ahmedavais.com: how often Hacker News mentions each enginee
   and every review thread resolved.
   Keep-awake visits the app every 4 hours and makes up to 10 tries to wake it.
 
+## Brand
+
+Follow ~/brand/DESIGN.md for all visual and written output. Use the values in
+~/brand/tokens/ and never hard-code colors, fonts or sizes. Write in the voice
+described in ~/Documents/Development/dynamicalchange/docs/brand.md.
+
+The chart keeps its own line colors in `buzzword_weather/chart.py`: they tell the buzzwords apart, for colorblind readers too.
+
 ## Conventions
 
 - Community Cloud deploys main on its own, so a push or merge to main is a deploy.
