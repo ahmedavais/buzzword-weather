@@ -23,7 +23,7 @@ jobs:
           | xargs -r uv run python remember_proposals.py
       file: weekly_words.json
       branch: data/weekly-words
-      title: "chore: Record the weekly words"
+      title: "content: Record the weekly words"
       then: |
         uv run python find_candidates.py > candidates.jsonl
         while IFS= read -r candidate; do
